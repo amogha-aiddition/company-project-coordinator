@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trinity Business School — Company Project Coordinator</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #e2e6ec;
+      --text: #18202c;
+      --muted: #5e6a7d;
+      --primary: #0b4f6c;
+      --primary-hover: #083b52;
+      --accent: #e8f3f8;
+      --ok-bg: #e7f6ee;
+      --ok-text: #15693b;
+      --warn-bg: #fef5e6;
+      --warn-text: #945800;
+      --info-bg: #eef2ff;
+      --info-text: #3730a3;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover, .btn:hover { background: #f0f3f7; }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.primary:hover { background: var(--primary-hover); }
+    button.sm { padding: 5px 10px; font-size: 0.78rem; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+    .stat .label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .val { font-size: 1.55rem; font-weight: 700; margin-top: 4px; color: var(--primary); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fbfcfd;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .card-head span.sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .card-body { padding: 16px 18px; }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #f1f4f8;
+      border: 1px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent);
+      color: var(--primary);
+      border-color: #b9dce9;
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .item-title { font-weight: 700; font-size: 0.9rem; }
+    .item-meta { font-size: 0.79rem; color: var(--muted); margin-top: 3px; }
+    .item-actions { margin-top: 9px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .b-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .b-info { background: var(--info-bg); color: var(--info-text); }
+    .b-muted { background: #eef1f5; color: #4b5563; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+    label { font-size: 0.78rem; font-weight: 600; color: var(--muted); display: block; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal h3 { margin: 0 0 6px; color: var(--primary); }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #18202c;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      display: none;
+      z-index: 60;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .toast.show { display: block; }
+    .box-soft {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Trinity Business School — Company Project Coordinator</h1>
+    <p>MSc Digital Marketing Strategy (2026–27) • Automated 9:00 AM Pipeline</p>
+  </div>
+  <div class="header-actions">
+    <a class="btn" href="https://docs.google.com/spreadsheets/d/13AvmDDe9ncHleIxy5xB-AahjN_WCkect50VTSZlGvos/edit" target="_blank">Open Google Sheet</a>
+    <a class="btn" href="https://calendar.app.google/6zqsmsgze4LdvKLGA" target="_blank">Booking Link</a>
+    <button id="btnLookup" onclick="runEmailLookup()">Find Missing Emails (AI)</button>
+    <button class="primary" onclick="loadData()">Refresh Data</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="stats-bar">
+    <div class="stat"><div class="label">Replies to Approve</div><div class="val" id="statApproval">—</div></div>
+    <div class="stat"><div class="label">Queued (9:00 AM)</div><div class="val" id="statQueued">—</div></div>
+    <div class="stat"><div class="label">Contacted / Reminded</div><div class="val" id="statContacted">—</div></div>
+    <div class="stat"><div class="label">Interested / Scoping</div><div class="val" id="statInterested">—</div></div>
+    <div class="stat"><div class="label">Missing Emails</div><div class="val" id="statMissing">—</div></div>
+    <div class="stat"><div class="label">Students Matched</div><div class="val" id="statStudents">—</div></div>
+  </div>
+
+  <div class="grid-3">
+    <!-- CARD 1: OUTREACH & EMAIL QUEUE -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>1. Outreach & Email Queue</h2>
+          <span class="sub">9:00 AM auto-send • Pop-up reply approval</span>
+        </div>
+        <button class="sm primary" onclick="openAddCompanyModal()">+ Add Lead</button>
+      </div>
+      <div class="card-body">
+        <div class="tabs" id="c1Tabs">
+          <div class="tab active" onclick="setC1Tab('queue', this)">Action & Queue (<span id="cntQueue">0</span>)</div>
+          <div class="tab" onclick="setC1Tab('missing', this)">Missing Email (<span id="cntMissing">0</span>)</div>
+          <div class="tab" onclick="setC1Tab('active', this)">Interested/Scoping (<span id="cntActive">0</span>)</div>
+          <div class="tab" onclick="setC1Tab('all', this)">All Companies</div>
+        </div>
+        <div class="item-list" id="c1List">Loading pipeline...</div>
+      </div>
+    </section>
+
+    <!-- CARD 2: STUDENTS, MATCHING & SUPERVISORS -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>2. Students & Supervisors</h2>
+          <span class="sub">Max 2 students/project • Shortlist & Marno allocation</span>
+        </div>
+        <button class="sm primary" onclick="openPasteStudentsModal()">+ Paste Survey List</button>
+      </div>
+      <div class="card-body">
+        <div class="box-soft">
+          <div style="font-size:0.8rem;font-weight:700;margin-bottom:4px;">Quick Assign Student</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <input id="stuName" placeholder="Student Name" style="margin:0;" />
+            <input id="stuEmail" placeholder="Student Email (@tcd.ie)" style="margin:0;" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+            <select id="stuCompanySelect" style="margin:0;"><option value="">Select Company...</option></select>
+            <input id="stuSupervisor" placeholder="Supervisor (optional)" style="margin:0;" />
+          </div>
+          <button class="sm primary" style="margin-top:8px;width:100%;justify-content:center;" onclick="addSingleStudent()">Add Student Match</button>
+        </div>
+        <div class="item-list" id="c2List">No students added yet.</div>
+      </div>
+    </section>
+
+    <!-- CARD 3: DISSEMINATION & REPORT DELIVERY -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>3. Dissemination & Reports</h2>
+          <span class="sub">Blackboard briefs, milestones & final report delivery</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="tabs" id="c3Tabs">
+          <div class="tab active" onclick="setC3Tab('announce', this)">Student Briefs</div>
+          <div class="tab" onclick="setC3Tab('reports', this)">Final Report Delivery</div>
+          <div class="tab" onclick="setC3Tab('milestones', this)">Milestones</div>
+        </div>
+        <div id="c3Content"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- MODAL FOR POP-UP EMAIL REVIEW / QUEUEING / BULK STUDENTS -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyuomFjPwW0EpyxuDLRBdBEfnU6umNFIDwrTRdIN-5S_wDEGATSxNmEcLKCnXZrpls/exec';
+
+let STATE = { master: [], queue: [], students: [], milestones: [], templates: [] };
+let c1Mode = 'queue';
+let c3Mode = 'announce';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+async function loadData() {
+  try {
+    const res = await fetch(API_URL);
+    STATE = await res.json();
+    renderAll();
+    showToast('Pipeline synced with Google Sheet');
+  } catch (err) {
+    console.error(err);
+    document.getElementById('c1List').innerHTML = '<div class="item">Could not connect to Apps Script. Ensure Web App access is set to "Anyone".</div>';
+  }
+}
+
+async function postAction(payload) {
+  showToast('Working...');
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  await loadData();
+  return data;
+}
+
+function renderAll() {
+  const queuePending = STATE.queue.filter(q => String(q.Approval_Status || '').includes('Needs Approval') || String(q.Approval_Status || '').includes('Approved'));
+  const needsApproval = STATE.queue.filter(q => String(q.Approval_Status || '').includes('Needs Approval'));
+  const contacted = STATE.master.filter(m => ['Contacted', 'Reminded'].includes(m.Status));
+  const interested = STATE.master.filter(m => ['Interested', 'Scoping', 'Brief confirmed'].includes(m.Status));
+  const missing = STATE.master.filter(m => !m.Email && m.Company !== 'Westbury');
+
+  document.getElementById('statApproval').textContent = needsApproval.length;
+  document.getElementById('statQueued').textContent = queuePending.length;
+  document.getElementById('statContacted').textContent = contacted.length;
+  document.getElementById('statInterested').textContent = interested.length;
+  document.getElementById('statMissing').textContent = missing.length;
+  document.getElementById('statStudents').textContent = STATE.students.length;
+
+  document.getElementById('cntQueue').textContent = queuePending.length;
+  document.getElementById('cntMissing').textContent = missing.length;
+  document.getElementById('cntActive').textContent = interested.length;
+
+  renderCard1(queuePending, missing, interested);
+  renderCard2(interested);
+  renderCard3(interested);
+}
+
+function setC1Tab(mode, el) {
+  c1Mode = mode;
+  document.querySelectorAll('#c1Tabs .tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderAll();
+}
+
+function renderCard1(queuePending, missing, interested) {
+  const list = document.getElementById('c1List');
+  if (c1Mode === 'queue') {
+    if (!queuePending.length) {
+      list.innerHTML = '<div class="item">No pending emails in queue. All caught up!</div>';
+      return;
+    }
+    list.innerHTML = queuePending.map(q => {
+      const isUrgent = String(q.Approval_Status).includes('Needs Approval');
+      const badge = isUrgent ? '<span class="badge b-warn">Reply Needs Approval</span>' : `<span class="badge b-info">${q.Scheduled_Date} • 9 AM</span>`;
+      return `
+        <div class="item">
+          <div class="item-top">
+            <div>
+              <div class="item-title">${q.Company} <span style="font-weight:400;color:var(--muted);">(${q.Contact})</span></div>
+              <div class="item-meta">${q.Email_Type} • ${q.Email}</div>
+            </div>
+            ${badge}
+          </div>
+          <div class="item-actions">
+            <button class="sm primary" onclick="openQueueModal(${q.Queue_ID})">Review / Send Now</button>
+          </div>
+        </div>`;
+    }).join('');
+  } else if (c1Mode === 'missing') {
+    list.innerHTML = missing.map(m => `
+      <div class="item">
+        <div class="item-top">
+          <div>
+            <div class="item-title">${m.Company}</div>
+            <div class="item-meta">${m.Sector || 'Sector TBD'} • ${m.Notes || 'No email yet'}</div>
+          </div>
+          <span class="badge b-muted">No Email</span>
+        </div>
+        <div class="item-actions">
+          <button class="sm primary" onclick="openQuickEmailModal(${m.ID})">Enter Email & Queue</button>
+        </div>
+      </div>`).join('');
+  } else {
+    const rows = c1Mode === 'active' ? interested : STATE.master;
+    list.innerHTML = rows.map(m => `
+      <div class="item">
+        <div class="item-top">
+          <div>
+            <div class="item-title">${m.Company}</div>
+            <div class="item-meta">${m.Contact_name || m['Contact name'] || 'Team'} • ${m.Email || 'No email'}</div>
+            <div class="item-meta" style="color:var(--primary);">${m.Next_action || m['Next action'] || ''}</div>
+          </div>
+          <span class="badge ${['Interested','Scoping','Brief confirmed'].includes(m.Status) ? 'b-ok' : 'b-muted'}">${m.Status}</span>
+        </div>
+        ${m.Email ? `<div class="item-actions"><button class="sm" onclick="openQuickEmailModal(${m.ID})">Queue Follow-Up</button></div>` : ''}
+      </div>`).join('');
+  }
+}
+
+function renderCard2(interested) {
+  const sel = document.getElementById('stuCompanySelect');
+  const opts = (interested.length ? interested : STATE.master).map(c => `<option value="${c.Company}">${c.Company}</option>`).join('');
+  sel.innerHTML = '<option value="">Select Company...</option>' + opts;
+
+  const list = document.getElementById('c2List');
+  if (!STATE.students.length) {
+    list.innerHTML = '<div class="item">No students matched yet. Use "+ Paste Survey List" once your colleague shares the student preferences.</div>';
+    return;
+  }
+  list.innerHTML = STATE.students.map(s => `
+    <div class="item">
+      <div class="item-top">
+        <div>
+          <div class="item-title">${s.Student_Name} <span style="font-weight:400;color:var(--muted);">(${s.Student_ID || 'ID'})</span></div>
+          <div class="item-meta">Company: <strong>${s.Assigned_Company || 'Unassigned'}</strong></div>
+          <div class="item-meta">Supervisor: <strong>${s.Academic_Supervisor || 'Pending'}</strong></div>
+        </div>
+        <span class="badge ${s.Company_Selection_Status === 'Confirmed' ? 'b-ok' : 'b-warn'}">${s.Company_Selection_Status || 'Pending'}</span>
+      </div>
+      <div class="item-actions">
+        <button class="sm" onclick="confirmStudent(${s.Match_ID})">Mark Confirmed</button>
+        <button class="sm" onclick="assignSupervisorPrompt(${s.Match_ID})">Set Supervisor</button>
+      </div>
+    </div>`).join('');
+}
+
+function setC3Tab(mode, el) {
+  c3Mode = mode;
+  document.querySelectorAll('#c3Tabs .tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderAll();
+}
+
+function renderCard3(interested) {
+  const box = document.getElementById('c3Content');
+  if (c3Mode === 'announce') {
+    const bullets = interested.length
+      ? interested.map(c => `• ${c.Company} (${c.Sector || 'Industry Project'}) — Contact: ${c['Contact name'] || 'TBD'} | Scope: ${c.Scope || 'Confirmed partner — brief being finalised'}`).join('\n')
+      : '• GIY.ie — Online Courses Marketing Project\n• TCD Commercial Lead (Cathal Cadogan) — Commercial Marketing Strategy';
+    const postText = `MSc Digital Marketing Strategy — Confirmed Company Projects (2026–27)\n\nDear Students,\n\nBelow are the current industry-sponsored company project opportunities available for your final research project. Each project accommodates up to 2 students and is supervised by a Trinity Business School academic.\n\n${bullets}\n\nPlease review the project descriptions and submit your preferences before the deadline.\n\nKind regards,\nAmogha Sudarshan\nCompany Project Coordinator`;
+    box.innerHTML = `
+      <label>Ready-to-Post Blackboard / Student Announcement</label>
+      <textarea id="bbText" rows="13">${postText}</textarea>
+      <button class="primary" style="width:100%;justify-content:center;" onclick="copyAnnouncement()">Copy Announcement for Blackboard</button>
+    `;
+  } else if (c3Mode === 'reports') {
+    const targets = interested.length ? interested : STATE.master.slice(0, 5);
+    box.innerHTML = `
+      <div class="box-soft">
+        <label>Company Feedback Form URL (for July wrap-up)</label>
+        <input id="feedbackUrl" placeholder="Paste Google/Microsoft Form link here..." />
+      </div>
+      <div class="item-list">
+        ${targets.map(c => `
+          <div class="item">
+            <div class="item-title">${c.Company}</div>
+            <div class="item-meta">${c.Email || 'No email'}</div>
+            <input id="rep_${c.ID}" placeholder="Paste student final report Google Drive link..." style="margin-top:6px;" />
+            <button class="sm primary" onclick="sendFinalReport(${c.ID}, '${(c.Company||'').replace(/'/g,"\\'")}', '${(c['Contact name']||'Team').replace(/'/g,"\\'")}', '${c.Email||''}')">Send Report + Feedback Form</button>
+          </div>`).join('')}
+      </div>`;
+  } else {
+    box.innerHTML = `<div class="item-list">${STATE.milestones.map(m => `
+      <div class="item">
+        <div class="item-top">
+          <div class="item-title">${m.Date} — ${m.Stage}</div>
+          <span class="badge ${m.Status === 'Queued' ? 'b-info' : 'b-muted'}">${m.Status}</span>
+        </div>
+        <div class="item-meta">${m.Action}</div>
+      </div>`).join('')}</div>`;
+  }
+}
+
+/* --- MODALS & ACTIONS --- */
+function openQueueModal(qid) {
+  const q = STATE.queue.find(x => x.Queue_ID == qid);
+  if (!q) return;
+  document.getElementById('modalBody').innerHTML = `
+    <h3>Review & Send Email — ${q.Company}</h3>
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">To: <strong>${q.Email}</strong> • Type: ${q.Email_Type} • Attachment: ${q.Attach_Overview_PDF}</p>
+    <label>Subject</label>
+    <input id="modSubj" value="${q.Subject.replace(/"/g, '&quot;')}" />
+    <label>Email Body</label>
+    <textarea id="modBody" rows="12">${q.Body}</textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="approveAndSend(${q.Queue_ID})">Approve & Send Immediately</button>
+    </div>`;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+async function approveAndSend(qid) {
+  const subject = document.getElementById('modSubj').value;
+  const body = document.getElementById('modBody').value;
+  closeModal();
+  await postAction({ action: 'approveAndSendNow', queueId: qid, subject, body });
+  showToast('Email sent & Google Sheet updated!');
+}
+
+function openQuickEmailModal(compId) {
+  const c = STATE.master.find(x => x.ID == compId);
+  document.getElementById('modalBody').innerHTML = `
+    <h3>Queue Outreach — ${c.Company}</h3>
+    <label>Contact Email</label>
+    <input id="qEmail" value="${c.Email || ''}" placeholder="name@company.ie" />
+    <label>Optional Personalised Opening Sentence</label>
+    <input id="qPersonal" placeholder="e.g. Given ${c.Company}'s recent campaign..." />
+    <label>Send Date (runs at 9:00 AM)</label>
+    <input id="qDate" type="date" value="2026-12-02" />
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="saveQueuedOutreach(${c.ID})">Queue for 9:00 AM</button>
+    </div>`;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+async function saveQueuedOutreach(companyId) {
+  const email = document.getElementById('qEmail').value.trim();
+  const personalLine = document.getElementById('qPersonal').value.trim();
+  const scheduledDate = document.getElementById('qDate').value;
+  closeModal();
+  await postAction({ action: 'queueCompanyOutreach', companyId, email, personalLine, scheduledDate });
+  showToast('Added to 9:00 AM queue!');
+}
+
+function openAddCompanyModal() {
+  document.getElementById('modalBody').innerHTML = `
+    <h3>Add New Company Lead</h3>
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">Add a lead to your Google Sheet (or leave email blank for AI lookup).</p>
+    <a class="btn primary" href="https://docs.google.com/spreadsheets/d/13AvmDDe9ncHleIxy5xB-AahjN_WCkect50VTSZlGvos/edit" target="_blank">Open Master Tab to Add Row</a>
+    <button style="margin-left:8px;" onclick="closeModal()">Close</button>`;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function openPasteStudentsModal() {
+  document.getElementById('modalBody').innerHTML = `
+    <h3>Paste Interested Students from Survey</h3>
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">One student per line: <code>Student Name, Email, Student ID, Preferred Company</code></p>
+    <textarea id="bulkStudents" rows="8" placeholder="Jane Doe, doej@tcd.ie, 26341234, GIY.ie&#10;John Smith, smithj@tcd.ie, 26345678, Cloud Picker Coffee"></textarea>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button onclick="closeModal()">Cancel</button>
+      <button class="primary" onclick="submitBulkStudents()">Import Students</button>
+    </div>`;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+async function submitBulkStudents() {
+  const raw = document.getElementById('bulkStudents').value.trim();
+  const rows = raw.split('\n').filter(Boolean).map(line => {
+    const [Student_Name, Student_Email, Student_ID, Assigned_Company] = line.split(',').map(s => (s || '').trim());
+    return { Student_Name, Student_Email, Student_ID, Assigned_Company };
+  });
+  closeModal();
+  await postAction({ action: 'addStudentMatches', rows });
+  showToast(`Imported ${rows.length} students!`);
+}
+
+async function addSingleStudent() {
+  const Student_Name = document.getElementById('stuName').value.trim();
+  const Student_Email = document.getElementById('stuEmail').value.trim();
+  const Assigned_Company = document.getElementById('stuCompanySelect').value;
+  const Academic_Supervisor = document.getElementById('stuSupervisor').value.trim();
+  if (!Student_Name) return showToast('Enter a student name first');
+  await postAction({ action: 'addStudentMatches', rows: [{ Student_Name, Student_Email, Assigned_Company, Academic_Supervisor }] });
+  document.getElementById('stuName').value = '';
+  document.getElementById('stuEmail').value = '';
+  document.getElementById('stuSupervisor').value = '';
+}
+
+async function confirmStudent(matchId) {
+  await postAction({ action: 'updateStudentRow', matchId, updates: { Company_Selection_Status: 'Confirmed' } });
+}
+
+async function assignSupervisorPrompt(matchId) {
+  const sup = prompt('Enter Academic Supervisor name:');
+  if (sup) await postAction({ action: 'updateStudentRow', matchId, updates: { Academic_Supervisor: sup } });
+}
+
+async function runEmailLookup() {
+  const btn = document.getElementById('btnLookup');
+  btn.disabled = true;
+  const res = await postAction({ action: 'runEmailLookup', limit: 10 });
+  btn.disabled = false;
+  showToast(`AI found ${res.updated || 0} new public contact emails!`);
+}
+
+function copyAnnouncement() {
+  const el = document.getElementById('bbText');
+  el.select();
+  document.execCommand('copy');
+  showToast('Copied announcement to clipboard!');
+}
+
+async function sendFinalReport(id, company, contact, companyEmail) {
+  if (!companyEmail) return showToast('No email address on file for this company.');
+  const reportDriveUrl = document.getElementById('rep_' + id).value.trim();
+  const feedbackLink = document.getElementById('feedbackUrl').value.trim();
+  await postAction({ action: 'sendReportToCompany', company, contact, companyEmail, reportDriveUrl, feedbackLink });
+  showToast(`Final report & feedback link sent to ${company}!`);
+}
+
+function closeModal() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+loadData();
+</script>
+</body>
+</html>
