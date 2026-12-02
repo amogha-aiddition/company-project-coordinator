@@ -375,7 +375,8 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbyuomFjPwW0EpyxuDLRBdBEfnU6umNFIDwrTRdIN-5S_wDEGATSxNmEcLKCnXZrpls/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxwCa8cIDv1PLSeNBUscy3Wbvc_U63BNbVy8qpqOd7hTzLTaJVMCixGkiwBAa9YI3Y0/exec';
+  
 
 let STATE = { master: [], queue: [], students: [], milestones: [], templates: [] };
 let c1Mode = 'queue';
@@ -402,7 +403,7 @@ async function loadData() {
 
 async function postAction(payload) {
   showToast('Working...');
-  const res = await fetch(API_URL, {
+  const res = await fetch(WEB_APP_URL, {
     method: 'POST',
     body: JSON.stringify(payload)
   });
