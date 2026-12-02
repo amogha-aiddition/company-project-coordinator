@@ -702,6 +702,53 @@ function closeModal() {
   document.getElementById('modalBackdrop').classList.remove('open');
 }
 
+let recognition = null;
+function toggleVoiceInput() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) return showToast('Voice dictation works in Chrome/Edge/Safari—type your update in the box.');
+  const btn = document.getElementById('micBtn');
+  if (recognition) {
+    recognition.stop();
+    recognition = null;
+    btn.textContent = '🎙️ Speak';
+    return;
+  }
+  recognition = new SpeechRecognition();
+  recognition.lang = 'en-IE';
+  recognition.interimResults = false;
+  btn.textContent = '⏹️ Listening...';
+  recognition.onresult = (e) => {
+    document.getElementById('assistantInput').value = e.results[0][0].transcript;
+  };
+  recognition.onend = () => {
+    btn.textContent = '🎙️ Speak';
+    recognition = null;
+  };
+  recognition.start();
+}
+
+async function submitAssistantUpdate() {
+  const rawText = document.getElementById('assistantInput').value.trim();
+  if (!rawText) return showToast('Speak or type a quick update first.');
+  const status = document.getElementById('assistantStatus').value;
+  const queueReply = document.getElementById('assistantQueueReply').checked;
+  const sendToday = /today|now|acknowledge/i.test(rawText);
+  const res = await postAction({
+    action: 'quickUpdateFromAssistant',
+    rawText,
+    status,
+    queueReply,
+    sendToday,
+    followUpDays: 7
+  });
+  if (res.ok) {
+    document.getElementById('assistantInput').value = '';
+    showToast(`Updated ${res.company} (${res.status})!`);
+  } else {
+    showToast(res.msg || 'Could not match company.');
+  }
+}
+
 loadData();
 </script>
 </body>
