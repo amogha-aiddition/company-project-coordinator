@@ -400,18 +400,17 @@ async function loadData() {
     document.getElementById('c1List').innerHTML = '<div class="item">Could not connect to Apps Script. Ensure Web App access is set to "Anyone".</div>';
   }
 }
-
-async function postAction(payload) {
+  async function postAction(payload) {
   showToast('Working...');
   const res = await fetch(WEB_APP_URL, {
     method: 'POST',
+    redirect: 'follow',
     body: JSON.stringify(payload)
   });
   const data = await res.json();
   await loadData();
   return data;
 }
-
 function renderAll() {
   const queuePending = STATE.queue.filter(q => String(q.Approval_Status || '').includes('Needs Approval') || String(q.Approval_Status || '').includes('Approved'));
   const needsApproval = STATE.queue.filter(q => String(q.Approval_Status || '').includes('Needs Approval'));
